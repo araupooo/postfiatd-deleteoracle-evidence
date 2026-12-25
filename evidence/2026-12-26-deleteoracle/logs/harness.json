@@ -1,0 +1,294 @@
+{
+  "cases": [
+    {
+      "case": "format_required_field_present",
+      "detail": "sole soeREQUIRED field sfOracleDocumentID present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_missing_required_rejected",
+      "detail": "sfOracleDocumentID absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_document_id_zero_ok",
+      "detail": "sfOracleDocumentID 0 is a valid UINT32 value at format stage",
+      "pass": true
+    },
+    {
+      "case": "format_document_id_uint32_max_ok",
+      "detail": "sfOracleDocumentID 4294967295 is a valid UINT32 value",
+      "pass": true
+    },
+    {
+      "case": "format_document_id_out_of_uint32_rejected",
+      "detail": "sfOracleDocumentID above UINT32 max cannot be represented",
+      "pass": true
+    },
+    {
+      "case": "gate_price_oracle_off_tem_disabled",
+      "detail": "featurePriceOracle off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_invalid_flag",
+      "detail": "gate off plus invalid flag -> temDISABLED, flag not reached",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_no_account_and_no_entry",
+      "detail": "gate off masks terNO_ACCOUNT and tecNO_ENTRY outcomes",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass_base_mask",
+      "detail": "flags=0 passes the base tfUniversalMask check",
+      "pass": true
+    },
+    {
+      "case": "flags_canonical_sig_pass",
+      "detail": "tfFullyCanonicalSig alone passes the base mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_both_universal_bits_pass_with_batch",
+      "detail": "both universal bits pass when featureBatch is enabled",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "flags=0x00000001 and 0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_invalid_precedes_preclaim",
+      "detail": "invalid flag masks a missing account and missing entry",
+      "pass": true
+    },
+    {
+      "case": "preflight_always_tes_success",
+      "detail": "own preflight returns tesSUCCESS with no inputs examined",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_missing_account",
+      "detail": "own preflight succeeds even if the account does not exist",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_missing_entry",
+      "detail": "own preflight succeeds even if no oracle entry exists",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_document_id_value",
+      "detail": "own preflight succeeds for document ID 0 and UINT32 max",
+      "pass": true
+    },
+    {
+      "case": "preflight_no_series_or_length_checks",
+      "detail": "no series, provider, URI, or asset-class field exists to check; own preflight still succeeds",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_account_ter_no_account",
+      "detail": "sender account entry absent -> terNO_ACCOUNT",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_account_precedes_no_entry",
+      "detail": "missing account wins over missing oracle entry",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_entry_tec_no_entry",
+      "detail": "account exists, no entry under (account, documentID) -> tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_wrong_document_id_tec_no_entry",
+      "detail": "entry under a different document ID is not found by the keylet: tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_other_owners_entry_tec_no_entry",
+      "detail": "another account's oracle is under a different keylet: tecNO_ENTRY, not an owner error",
+      "pass": true
+    },
+    {
+      "case": "preclaim_owner_mismatch_tec_internal_modelled",
+      "detail": "stored sfOwner differing from sender -> tecINTERNAL (source marks this unreachable; modelled from code text)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_success_account_entry_owner_match",
+      "detail": "account exists, entry exists, owner matches -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_document_id_zero_entry_success",
+      "detail": "an entry stored under document ID 0 deletes normally",
+      "pass": true
+    },
+    {
+      "case": "preclaim_document_id_max_entry_success",
+      "detail": "an entry stored under UINT32-max document ID deletes normally",
+      "pass": true
+    },
+    {
+      "case": "preclaim_generic_failure_precedes_own_checks",
+      "detail": "generic dispatch failure passes through before account, entry, and owner checks",
+      "pass": true
+    },
+    {
+      "case": "preclaim_second_delete_tec_no_entry",
+      "detail": "after a successful delete the entry is gone: a repeat delete reaches tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "apply_success_effects_in_order",
+      "detail": "dir_remove, then owner_count_adjust_-1, then erase_oracle",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_zero_adjust_minus_one",
+      "detail": "stored series size 0 (<= 5): owner count adjust -1",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_one_adjust_minus_one",
+      "detail": "stored series size 1: owner count adjust -1",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_five_adjust_minus_one",
+      "detail": "stored series size 5 (band boundary): adjust -1",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_six_adjust_minus_two",
+      "detail": "stored series size 6 (> 5): owner count adjust -2",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_ten_adjust_minus_two",
+      "detail": "stored series size 10: owner count adjust -2",
+      "pass": true
+    },
+    {
+      "case": "apply_series_len_above_ten_still_minus_two",
+      "detail": "helper has no upper band: size 11 and 100 still adjust -2",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_arithmetic_minus_one",
+      "detail": "owner count 7 with a 1-pair series becomes 6",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_arithmetic_minus_two",
+      "detail": "owner count 7 with a 6-pair series becomes 5",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_confined_at_zero_minus_one",
+      "detail": "owner count 0 adjusted by -1 is confined to 0",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_confined_at_zero_minus_two",
+      "detail": "owner count 1 adjusted by -2 is confined to 0, not wrapped",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_fail_tef_bad_ledger",
+      "detail": "dirRemove failure -> tefBAD_LEDGER, no adjust, no erase",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_peek_fail_tec_internal_after_dir_remove",
+      "detail": "owner account peek failure -> tecINTERNAL after dir_remove, before adjust and erase",
+      "pass": true
+    },
+    {
+      "case": "apply_null_sle_tec_internal_no_effects",
+      "detail": "helper called with no entry -> tecINTERNAL, no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_peek_miss_tec_internal_no_effects",
+      "detail": "doApply peek finds no entry -> tecINTERNAL, no effects (preclaim normally rejects this earlier)",
+      "pass": true
+    },
+    {
+      "case": "apply_adjust_helper_null_owner_noop",
+      "detail": "adjustOwnerCount itself no-ops on a missing account entry",
+      "pass": true
+    },
+    {
+      "case": "apply_failure_paths_leave_owner_count",
+      "detail": "tefBAD_LEDGER and tecINTERNAL paths do not change the modelled owner count",
+      "pass": true
+    },
+    {
+      "case": "helper_reused_for_account_deletion_success",
+      "detail": "account deletion calls the same helper: same effects and band adjustment",
+      "pass": true
+    },
+    {
+      "case": "helper_reused_dir_fail_propagates",
+      "detail": "dirRemove failure in the shared helper propagates tefBAD_LEDGER to either caller",
+      "pass": true
+    },
+    {
+      "case": "flow_gate_off_no_effects",
+      "detail": "temDISABLED propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_invalid_flag_no_effects",
+      "detail": "temINVALID_FLAG propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_no_entry_no_effects",
+      "detail": "tecNO_ENTRY propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_no_account_no_effects",
+      "detail": "terNO_ACCOUNT propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_success_erases_exactly_the_oracle",
+      "detail": "success effects are exactly dir_remove, adjust, erase",
+      "pass": true
+    },
+    {
+      "case": "never_creates_updates_or_transfers",
+      "detail": "no effect creates an entry, writes oracle fields, or transfers value",
+      "pass": true
+    },
+    {
+      "case": "never_checks_series_contents",
+      "detail": "only the stored series size matters: equal sizes give equal outcomes regardless of contents",
+      "pass": true
+    },
+    {
+      "case": "result_code_set_is_closed",
+      "detail": "modelled outcomes are exactly the source result set plus the format modelling label",
+      "pass": true
+    }
+  ],
+  "digest": "cced4165979e448448e0120d31ed2295312d96468594e1404e6371e27048e7ae",
+  "overall_pass": true,
+  "passed": 57,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 57
+}
